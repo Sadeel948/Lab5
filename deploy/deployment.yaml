@@ -4,6 +4,8 @@ metadata:
   name: churn-api
   namespace: churn
 spec:
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
   selector:
     matchLabels: {app: churn-api}
   template:
