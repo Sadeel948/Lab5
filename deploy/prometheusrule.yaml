@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: churn-slo
+  namespace: churn
+  labels: {release: monitoring}
+spec:
+  groups:
+    - name: churn-slo
+      rules:
+        - alert: ChurnLatencySLOBreach
+          expr: |
+            1 - sum(rate(http_request_duration_seconds_bucket{path="/predict",le="0.1"}[5m]))
+              / sum(rate(http_request_duration_seconds_count{path="/predict"}[5m])) > 0.05
+          for: 1m
+          labels: {severity: warning}
+          annotations:
+            summary: "More than 5% of predictions are slower than 100 ms"
