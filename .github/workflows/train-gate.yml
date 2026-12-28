@@ -72,7 +72,7 @@ jobs:
           name: champion
           path: artifacts/
       - id: name
-        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::7}-gate" >> "$GITHUB_OUTPUT"
       - name: Build with lineage labels
         run: |
           RUN_ID=$(python3 -c "import json;print(json.load(open('artifacts/metadata.json'))['mlflow_run_id'])")
